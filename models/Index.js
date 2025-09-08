@@ -9,8 +9,7 @@ const connection = {
   username: process.env.ADMIN_USERNAME,
   password: process.env.ADMIN_PASSWORD,
   host: process.env.HOST,
-  dialect: process.env.DIALECT,
-  dialectmodel: process.env.DIALECTMODEL,
+  dialect: process.env.DIALECT
 };
 
 const sequelize = new Sequelize(connection);
@@ -26,7 +25,7 @@ fs.readdirSync(__dirname)
     })
   .forEach(file => {    
     const model = require(path.join(__dirname, file))(sequelize,   
-      Sequelize.DataTypes);
+      Sequelize);
     db[model.name] = model;
   });
 Object.keys(db).forEach(modelName => {
