@@ -1,0 +1,4 @@
+[
+  { "id": 1, "query": "INSERT INTO Roles (name) VALUES ('admin') ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 2, "query": "INSERT INTO Roles (name) VALUES ('member') ON DUPLICATE KEY UPDATE name = name;"}
+]

@@ -1,0 +1,7 @@
+[
+  { "id": 1, "query": "INSERT INTO Temperaments (name) VALUES ('calm') ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 2, "query": "INSERT INTO Temperaments (name) VALUES ('scared') ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 3, "query": "INSERT INTO Temperaments (name) VALUES ('energetic') ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 4, "query": "INSERT INTO Temperaments (name) VALUES ('happy') ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 5, "query": "INSERT INTO Temperaments (name) VALUES ('lazy') ON DUPLICATE KEY UPDATE name = name;" }
+]

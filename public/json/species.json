@@ -1,0 +1,12 @@
+[
+  { "id": 1, "query": "INSERT INTO Species (name) VALUES ('Dwarf Hamster')     ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 2, "query": "INSERT INTO Species (name) VALUES ('Teddy bear hamster') ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 3, "query": "INSERT INTO Species (name) VALUES ('Jack-Russel')        ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 4, "query": "INSERT INTO Species (name) VALUES ('Budgy')              ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 5, "query": "INSERT INTO Species (name) VALUES ('Tortoise')           ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 6, "query": "INSERT INTO Species (name) VALUES ('Gold Fish')          ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 7, "query": "INSERT INTO Species (name) VALUES ('Lizzard')            ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 8, "query": "INSERT INTO Species (name) VALUES ('Bearded Dragon')     ON DUPLICATE KEY UPDATE name = name;" },
+  { "id": 9, "query": "INSERT INTO Species (name) VALUES ('Parrot')             ON DUPLICATE KEY UPDATE name = name;" },
+  { "id":10, "query": "INSERT INTO Species (name) VALUES ('Corn snake')         ON DUPLICATE KEY UPDATE name = name;" }
+]

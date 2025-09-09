@@ -1,0 +1,5 @@
+[
+    {"id": 1, "query": "INSERT INTO Sizes (name) VALUES ('small')  ON DUPLICATE KEY UPDATE name = name;"},
+    {"id": 2, "query": "INSERT INTO Sizes (name) VALUES ('medium')  ON DUPLICATE KEY UPDATE name = name;"},
+    {"id": 3, "query": "INSERT INTO Sizes (name) VALUES ('large')  ON DUPLICATE KEY UPDATE name = name;"}
+]

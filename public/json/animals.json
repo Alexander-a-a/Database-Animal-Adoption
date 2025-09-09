@@ -1,0 +1,15 @@
+[
+  { "id": 1, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Coco','2020-02-12',(SELECT id FROM Species WHERE name='Dwarf Hamster'),(SELECT id FROM Sizes WHERE name='small'));" },
+  { "id": 2, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Ted','2021-02-12',(SELECT id FROM Species WHERE name='Teddy bear hamster'),(SELECT id FROM Sizes WHERE name='small'));" },
+  { "id": 3, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Coco','2020-02-12',(SELECT id FROM Species WHERE name='Jack-Russel'),(SELECT id FROM Sizes WHERE name='medium'));" },
+  { "id": 4, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Everrest','2019-02-12',(SELECT id FROM Species WHERE name='Budgy'),(SELECT id FROM Sizes WHERE name='small'));" },
+  { "id": 5, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Rocko','2020-02-12',(SELECT id FROM Species WHERE name='Tortoise'),(SELECT id FROM Sizes WHERE name='medium'));" },
+  { "id": 6, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Goldy','2023-02-12',(SELECT id FROM Species WHERE name='Gold Fish'),(SELECT id FROM Sizes WHERE name='small'));" },
+  { "id": 7, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Lizzy','2020-02-12',(SELECT id FROM Species WHERE name='Lizzard'),(SELECT id FROM Sizes WHERE name='medium'));" },
+  { "id": 8, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Goga','2018-02-12',(SELECT id FROM Species WHERE name='Bearded Dragon'),(SELECT id FROM Sizes WHERE name='large'));" },
+  { "id": 9, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Tweet Tweet','2020-02-12',(SELECT id FROM Species WHERE name='Parrot'),(SELECT id FROM Sizes WHERE name='large'));" },
+  { "id": 10, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Toothless','2017-02-12',(SELECT id FROM Species WHERE name='Corn snake'),(SELECT id FROM Sizes WHERE name='medium'));" },
+  { "id": 11, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Sophie','2020-02-12',(SELECT id FROM Species WHERE name='Dwarf Hamster'),(SELECT id FROM Sizes WHERE name='small'));" },
+  { "id": 12, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Teddy','2021-02-12',(SELECT id FROM Species WHERE name='Teddy bear hamster'),(SELECT id FROM Sizes WHERE name='small'));" },
+  { "id": 13, "query": "INSERT INTO Animals (name, birthday, speciesId, sizeId) VALUES ('Roger','2020-02-18',(SELECT id FROM Species WHERE name='Parrot'),(SELECT id FROM Sizes WHERE name='large'));" }
+]

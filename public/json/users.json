@@ -1,0 +1,5 @@
+[
+  { "id": 1, "query": "INSERT INTO Users (fullName, username, password, roleId) VALUES ('System admin','Admin','admin1234',(SELECT id FROM Roles WHERE name='admin')) ON DUPLICATE KEY UPDATE username = username;" },
+  { "id": 2, "query": "INSERT INTO Users (fullName, username, password, roleId) VALUES ('User','User','user1234',(SELECT id FROM Roles WHERE name='member')) ON DUPLICATE KEY UPDATE username = username;"},
+  { "id": 3, "query": "INSERT INTO Users (fullName, username, password, roleId) VALUES ('User2','User2','user1234',(SELECT id FROM Roles WHERE name='member')) ON DUPLICATE KEY UPDATE username = username;" }
+]
