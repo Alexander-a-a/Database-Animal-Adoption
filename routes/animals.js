@@ -1,5 +1,6 @@
 var express = require('express');
 var router = express.Router();
+const { checkIfAuthorized, isAdmin } = require('../middleware/auth');
 
 router.get('/', async function (req, res, next) {
   // const animals = await animalService.getAll();
@@ -123,7 +124,7 @@ router.get('/', async function (req, res, next) {
     }
    ]
 
-  res.render('animals', { user: null, animals: animals });
+  res.render('animals', { user: req.user, animals: animals });
 });
 
 module.exports = router;

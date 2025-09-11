@@ -17,12 +17,12 @@
 			<p>You are currently logged in as the <b>
 					<%=user.username%>
 				</b></p>
-			<form action="/logout" method="post">
+			<form action="/auth/logout" method="post">
 				<button class="logout" type="submit">Sign out</button>
 			</form>
 			<%}%>
 				<div id="login-form">
-					<form action="/login/password" method="post">
+					<form action="/auth/login/password" method="post">
 						<section>
 							<label for="username">Username</label>
 							<input id="username" name="username" type="text" autocomplete="username" required autofocus>

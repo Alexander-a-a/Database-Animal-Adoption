@@ -1,11 +1,11 @@
 var express = require('express');
 var router = express.Router();
-const { populate } = require('../services/PopulateDatabaseService');
+const db = require('../models');
 const PopulateDatabaseService = require('../services/PopulateDatabaseService');
 
 /* GET home page. */
 router.get('/', function (req, res, next) {
-  res.render('index', { title: 'Express', user: null });
+  res.render('index', { title: 'Express', user: req.user });
 });
 
 
@@ -17,13 +17,11 @@ router.post('/populate', async (req, res) => {
 })
 
 
-router.get('/login', function (req, res, next) {
-  res.render('login', { title: 'Express', user: null });
-});
+
 
 
 router.get('/signup', function (req, res, next) {
-  res.render('signup', { title: 'Express', user: null });
+  res.render('signup', { title: 'Express', user: req.user });
 });
 
 
