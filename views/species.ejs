@@ -9,39 +9,62 @@
 </head>
 
 <body>
-  <%- include('./partials/navbar.ejs', {user: user}) %>
+  <%- include('./partials/navbar.ejs') %>
+
     <div class="container-fluid mt-5">
       <h2 class="p-3 text-center">Animals for Adoption - species</h2>
+
+      <% if (typeof error !== 'undefined' && error) {%>
+        <div class="alert alert-danger"><%= error %></div>
+        <% } %>
+
         <div class="list-group">
           <div class="row px-3 py-1 w-100">
             <span class="col py-1 bg-noroff">Id</span>
             <span class="col py-1 bg-noroff">Name</span>
+            <% if (user && user.role === 'admin')  {%>
             <span class="col py-1 bg-noroff">Options</span>
+            <% } %>
           </div>
+
           <% species.forEach(function(species) { %>
             <div class="row px-3 py-1 w-100">
               <span class="col py-1 bg-light">
-                <%=species.Id%>
+                <%=species.id%>
               </span>
               <span class="col py-1 bg-light">
-                <%=species.Name%>
+                <%=species.name%>
               </span>
+
+              <% if (user && user.role === 'admin')  {%>
               <span class="col py-1 bg-light text-center">
-                <button class="btn-sm btn-warning" onclick="updateSpecies( <%=species.Id%>)">Update species</button>
-                <button class="btn-sm btn-danger" onclick="deleteSpecies( <%=species.Id%>)">Delete species</button>
+                <form action="/species/<%=species.id %>/edit" method="POST" class="d-inline">
+                  <input type="text" name="name" value="<%=species.name %>" class="form-control form-control-sm d-inline-block" style="width: 180px;" required>
+                  <button class="btn-sm btn-warning" type="submit">Update species</button>
+                </form>
+
+                <form action="/species/<%=species.id %>/delete" method="POST" class="d-inline ms-2">
+                <button class="btn-sm btn-danger" type="submit" onclick="return confirm('Delete <%=species.name %>?')">Delete species</button>
+                </form>
               </span>
+              <% } %>
             </div>
             <% }); %>
+
               <hr>
+
+            <% if (user && user.role === 'admin')  {%>  
             <div class="row">
               <div class="col-4"></div>
               <div class="col-4 text-center mt-2">
-                <form action="/species/add" method="POST">
-                  <button class="btn btn-success" id="btn-add-animal">Add New Species</button>
+                <form action="/species/create" method="POST" class="d-flex gap-2 justify-content-center">
+                  <input type="text" name="name" placeholder="Species name" class="form-control" required>
+                  <button class="btn btn-success" id="btn-add-animal" type="submit">Add New Species</button>
                 </form>
               </div>
               <div class="col-4"></div>
             </div>
+            <% } %>
       </div>
     </div>
 </body>

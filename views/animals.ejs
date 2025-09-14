@@ -5,16 +5,29 @@
   <title> DAB - Adopt Animal</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="/stylesheets/styles.css">
-  <script src="../js/common.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/calcAge.js"></script>
 
 </head>
 
 <body>
   <%- include('./partials/navbar.ejs', {user: user}) %>
+
+
+    <% 
+      const roleName = (user?.Role?.name || user?.role || '').toLowerCase();
+      const isMember = roleName === 'member'
+      const isAdmin = roleName === 'admin';
+      const isLoggedIn = !!user;
+    %>
+
+
+
     <div class="container-fluid mt-5">
       <h2 class="p-3 text-center">Animals for Adoption</h2>
+
       <div class="list-group">
-          <div class="row px-3 py-1 w-100 text-center">
+        <div class="row px-3 py-1 w-100 text-center">
           <span class="col py-1 bg-light ">
             <button class="btn-sm btn-success" onclick="sqlQuery2()">All Adoption Details</button>
           </span>
@@ -24,13 +37,16 @@
           <span class="col py-1 bg-light ">
             <button class="btn-sm btn-success" onclick="sqlQuery4()">Animals Born In Date Range</button>
           </span>
+          <% if (isAdmin) {%>
           <span class="col py-1 bg-light ">
             <button class="btn-sm btn-success" onclick="sqlQuery5()">Number of Animals Per Size</button>
           </span>
+          <% } %>
           <span class="col py-1 bg-light ">
             <button class="btn-sm btn-warning" onclick="allAnimals()">All Animals</button>
           </span>
         </div>
+
         <div class="row px-3 py-1 w-100">
           <span class="col py-1 bg-noroff">Id</span>
           <span class="col py-1 bg-noroff">Name</span>
@@ -42,41 +58,57 @@
           <span class="col py-1 bg-noroff">Adopted</span>
           <span class="col py-1 bg-noroff">Options</span>
         </div>
-        <% animals.forEach(function(animal) { %>
+
+        <% (animals || []).forEach(function(animal) { const adopted=(animal.Adoptions && animal.Adoptions.length> 0);
+          const temperamentList = (animal.Temperaments && animal.Temperaments.length)
+          ? animal.Temperaments.map(t => t.name).join(', ')
+          : '-';
+          %>
           <div class="row px-3 py-1 w-100">
             <span class="col py-1 bg-light ">
-              <%=animal.Id%>
+              <%=animal.id %>
             </span>
             <span class="col py-1 bg-light">
-              <%=animal.Name%>
+              <%=animal.name %>
             </span>
             <span class="col py-1 bg-light">
-              <%=animal.Species%>
+              <%=animal.Species?.name || '-' %>
             </span>
             <span class="col py-1 bg-light">
-              <%=animal.Birthday%>
+              <%=animal.birthday %>
             </span>
             <span class="col py-1 bg-light">
-              <%=animal.Temperament%>
+              <%=temperamentList || '-' %>
             </span>
             <span class="col py-1 bg-light">
-              <%=animal.Size%>
+              <%=animal.Size?.name || '-' %>
             </span>
             <span class="col py-1 bg-light">
-              to calculate from database
+              <script>document.write(calcAge("<%= animal.birthday %>"))</script>
             </span>
             <span class="col py-1 bg-light">
-              <%=animal.Adopted%>
+              <%=(adopted ? 'Yes' : 'No' ) %>
             </span>
             <span class="col py-1 bg-light text-center">
-              <button class="btn-sm btn-warning" onclick="adoptAnimal(<%=animal.Id%>)">Adopt</button>
-              <button class="btn-sm btn-danger" onclick="deleteAnimal(<%=animal.Id%>)">Cancel Adoption</button>
+              <% if (!adopted && isMember) { %>
+              <button class="btn-sm btn-warning" onclick="adoptAnimal(<%=animal.id %>, this)">Adopt</button>
+                <% } else if (!adopted && !isLoggedIn) { %>
+                  <a class="btn btn-sm btn-outline-secondary" href="/auth/login">Sign in to adopt</a>
+                <% } %>
+              <% if (adopted && isAdmin) { %>
+              <button class="btn-sm btn-danger" onclick="deleteAnimal(<%=animal.id %>, this)">Cancel Adoption</button>
+              <% } %>
             </span>
           </div>
           <% }); %>
             <hr>
-
+          <% if (isAdmin) { %>
+              <div class="d-flex justify-content mt-3">
+                <a href="/animals/new" class="btn btn-primary">Add Animal</a>
+              </div>
+         <% } %>
       </div>
+      <div id="results" class="mt-3"></div>
     </div>
 </body>
 

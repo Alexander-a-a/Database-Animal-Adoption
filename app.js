@@ -24,7 +24,7 @@ var indexRouter = require('./routes/index');
 var animalsRouter = require('./routes/animals');
 var speciesRouter = require('./routes/species');
 var authRouter = require('./routes/auth');
-var adminRouter = require('./routes/admin');
+
 
 
 
@@ -61,7 +61,7 @@ app.use('/', indexRouter);
 app.use('/animals', animalsRouter);
 app.use('/species', speciesRouter);
 app.use('/auth', authRouter);
-app.use('/admin', adminRouter);
+
 
 
 

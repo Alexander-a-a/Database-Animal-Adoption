@@ -17,13 +17,5 @@ router.post('/populate', async (req, res) => {
 })
 
 
-
-
-
-router.get('/signup', function (req, res, next) {
-  res.render('signup', { title: 'Express', user: req.user });
-});
-
-
 module.exports = router;
 

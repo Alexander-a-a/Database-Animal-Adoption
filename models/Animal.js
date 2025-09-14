@@ -21,7 +21,7 @@ module.exports = (sequelize, Sequelize) => {
         timestamps: false
     });
     Animal.associate = function(models) {
-        Animal.hasOne(models.Adoption, { foreignKey: 'animalId', onDelete: 'RESTRICT'});
+        Animal.hasMany(models.Adoption, { foreignKey: 'animalId', onDelete: 'RESTRICT'});
         Animal.belongsTo(models.Size, { foreignKey: 'sizeId', onDelete: 'RESTRICT', onUpdate: 'CASCADE'});
         Animal.belongsTo(models.Species, { foreignKey: 'speciesId', onDelete: 'RESTRICT', onUpdate: 'CASCADE'});
 

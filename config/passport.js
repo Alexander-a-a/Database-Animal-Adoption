@@ -8,7 +8,7 @@ module.exports = (passport, db) => {
             try {
                 const user = await db.User.findOne({
                     where: { username },
-                    include: db.Role
+                    include: [{ model: db.Role }]
                 });
 
 
@@ -33,7 +33,7 @@ module.exports = (passport, db) => {
 
     passport.deserializeUser(async (id, done) => {
         try {
-            const user = await db.User.findByPk(id, { include: db.Role });
+            const user = await db.User.findByPk(id, { include: [{ model: db.Role }] });
             done(null, user);
         } catch (err) {
             return done(err);
