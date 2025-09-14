@@ -7,12 +7,12 @@ var speciesService = new SpeciesService(db);
 
 
 
-router.get('/', checkIfAuthorized, async function (req, res, next) {
+router.get('/', requireRole('admin'), async function (req, res, next) {
     try {
         const species = await speciesService.getAll()
-        res.render("species", {species: species})
+        res.render("species", {species, user: req.user })
     } catch (err) {
-        res.render('species', { species: [], error: 'Could not load species' })
+        next(err);
     }
     
 });
@@ -25,7 +25,7 @@ router.post('/create', isAdmin, async (req, res) => {
     } catch (err) {
         const species = await speciesService.getAll();
         const msg = err?.message?.includes('unique') ? 'Species name already exists' : (err?.message || 'Could not create species');
-        res.status(400).render('species', { species, error: msg});
+        res.status(400).render('species', { species, user: req.user, error: msg});
     }
 });
 
@@ -38,7 +38,7 @@ router.post('/:id/edit', isAdmin, async (req, res) => {
     } catch (err) {
         const species = await speciesService.getAll();
         const msg = err?.message?.includes('unique') ? 'Species name already exists' : (err?.message || 'Could not update species');
-        res.status(400).render('species', { species, error: msg});
+        res.status(400).render('species', { species, user: req.user, error: msg});
     }
 });
 
@@ -53,7 +53,7 @@ router.post('/:id/delete', isAdmin, async (req, res) => {
         const msg = (err?.message?.includes('ForeignKey') ||  err.message?.includes('in use'))
         ? 'Species is in use and cant be deleted'
         : (err?.message || 'Could not delete species');
-        res.status(400).render('species', { species, error: msg});
+        res.status(400).render('species', { species, user: req.user, error: msg});
     }
 });
 

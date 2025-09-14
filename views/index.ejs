@@ -9,9 +9,10 @@
 </head>
 
 <body>
+  <%- include('./partials/navbar.ejs', {user: user}) %>
   <div class="container-fluid mt-5 text-center">
 
-    <%- include('./partials/navbar.ejs', {user: user}) %>
+    
       <h1>
         DAB - Adopt an Animal Course Assignment
       </h1>
@@ -19,9 +20,12 @@
       <div>
         <img src="/img/home.png" alt="">
       </div>
-      <div>
-        <button class="btn-lg btn-info" onclick="populateDatabase()">Populate Database</button>
-      </div>
+
+      <% if (user && ((user.Role?.name || user.role) === 'admin')) { %>
+        <div >
+          <button class="btn-lg btn-info" onclick="populateDatabase()">Populate Database</button>
+        </div>
+      <% } %>
   </div>
   <script src="/js/populate.js"></script>
 </body>

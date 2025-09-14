@@ -14,15 +14,20 @@
     <div class="container-fluid mt-5">
       <h2 class="p-3 text-center">Animals for Adoption - species</h2>
 
-      <% if (typeof error !== 'undefined' && error) {%>
-        <div class="alert alert-danger"><%= error %></div>
+        <% 
+          const roleName = (user?.Role?.name || user?.role || '').toLowerCase();
+          const isAdmin = roleName === 'admin';
+        %>
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="alert alert-danger"><%= error %></div>
         <% } %>
+        
 
         <div class="list-group">
           <div class="row px-3 py-1 w-100">
             <span class="col py-1 bg-noroff">Id</span>
             <span class="col py-1 bg-noroff">Name</span>
-            <% if (user && user.role === 'admin')  {%>
+            <% if (isAdmin)  {%>
             <span class="col py-1 bg-noroff">Options</span>
             <% } %>
           </div>
@@ -36,7 +41,7 @@
                 <%=species.name%>
               </span>
 
-              <% if (user && user.role === 'admin')  {%>
+              <% if (isAdmin)  {%>
               <span class="col py-1 bg-light text-center">
                 <form action="/species/<%=species.id %>/edit" method="POST" class="d-inline">
                   <input type="text" name="name" value="<%=species.name %>" class="form-control form-control-sm d-inline-block" style="width: 180px;" required>
@@ -53,7 +58,7 @@
 
               <hr>
 
-            <% if (user && user.role === 'admin')  {%>  
+            <% if (isAdmin)  {%>  
             <div class="row">
               <div class="col-4"></div>
               <div class="col-4 text-center mt-2">

@@ -1,7 +1,6 @@
 var express = require('express');
 var passport = require('passport');
 var router = express.Router();
-var bcrypt = require('bcrypt');
 const db = require('../models');
 
 
@@ -55,11 +54,9 @@ router.post('/signup', async (req, res) => {
     const role = await db.Role.findOne({ where: { name: 'member' } });
     if (!role) throw new Error('Default member missing click populate Datatable on home!');
 
-    
-    const hash = await bcrypt.hash(password, 10);
 
     const user = await db.User.create({
-      username, fullName, password: hash, roleId: role.id
+      username, fullName, password, roleId: role.id
     });
 
 
